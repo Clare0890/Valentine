@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine?</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  overflow: hidden;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* HEARTS */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* MAIN */
+h1 {
+  color: #b30059;
+  margin-bottom: 10px;
+}
+
+#meme {
+  max-width: 80%;
+  max-height: 200px;
+  display: none;
+  margin-bottom: 10px;
+}
+
+.buttons {
+  position: relative;
+  width: 100%;
+  height: 250px;
+}
+
+button {
+  position: absolute;
+  padding: 14px 24px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d88;
+  color: white;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+}
+
+#no {
+  background: #444;
+  color: white;
+  left: 20%;
+  top: 70%;
+}
+
+/* CELEBRATION */
+#celebrate {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gooses {
+  display: flex;
+  gap: 40px;
+  font-size: 5rem;
+  margin-top: 20px;
+}
+
+.goose {
+  animation: hug 0.8s infinite alternate ease-in-out;
+}
+
+.goose.right {
+  animation-delay: 0.2s;
+}
+
+@keyframes hug {
+  from { transform: translateX(0) rotate(0deg); }
+  to { transform: translateX(-12px) rotate(6deg); }
+}
+
+#replay {
+  margin-top: 30px;
+  background: #ff4d88;
+  color: white;
+  font-size: 1rem;
+  padding: 10px 20px;
+  border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you be my Valentine? 💖</h1>
+<img id="meme" />
+
+<div class="buttons" id="buttons">
+  <button id="yes">Yes 💕</button>
+  <button id="no">No</button>
+</div>
+
+<div id="celebrate">
+  <h1>YAY 💕 two silly gooses 🪿🪿</h1>
+  <div class="gooses">
+    <div class="goose">🪿</div>
+    <div class="goose right">🪿</div>
+  </div>
+  <button id="replay">Replay Emotional Manipulation 🔁</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const memeImg = document.getElementById("meme");
+const celebrate = document.getElementById("celebrate");
+const buttons = document.getElementById("buttons");
+
+let yesScale = 1;
+let noClicks = 0;
+
+const noTexts = [
+  "But why not?",
+  "Fine, I’m getting dramatic",
+  "I thought you loved me",
+  "How could you",
+  "Yes 💖"
+];
+
+const memes = [
+  "2b0cbe08-0932-4099-8c6d-8d4383ffefa2.png",
+  "fb8c9b7c-16a2-409f-8b06-3c36bff1d2ad.png",
+  "75920bfd-68f6-40c1-9823-8f7e9ea06025.png"
+];
+
+function moveNo() {
+  noBtn.style.left = Math.random() * 70 + "%";
+  noBtn.style.top = Math.random() * 70 + "%";
+}
+
+noBtn.onclick = () => {
+  yesScale += 0.4;
+  yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
+
+  memeImg.src = memes[noClicks % memes.length];
+  memeImg.style.display = "block";
+
+  if (noClicks < noTexts.length) {
+    noBtn.textContent = noTexts[noClicks];
+  }
+
+  moveNo();
+
+  if (yesScale > 6) {
+    yesBtn.style.position = "fixed";
+    yesBtn.style.top = 0;
+    yesBtn.style.left = 0;
+    yesBtn.style.width = "100vw";
+    yesBtn.style.height = "100vh";
+    yesBtn.style.fontSize = "3rem";
+    yesBtn.textContent = "YES 💘💘💘";
+    yesBtn.style.transform = "none";
+  }
+
+  noClicks++;
+};
+
+yesBtn.onclick = () => {
+  buttons.style.display = "none";
+  memeImg.style.display = "none";
+  document.getElementById("question").style.display = "none";
+  celebrate.style.display = "flex";
+};
+
+document.getElementById("replay").onclick = () => location.reload();
+
+/* HEART GENERATOR */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
